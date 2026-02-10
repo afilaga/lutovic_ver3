@@ -1,0 +1,293 @@
+const translations = {
+    ru: {
+        nav: {
+            services: 'Услуги',
+            about: 'О компании',
+            news: 'Новости',
+            contacts: 'Контакты',
+            tea: 'Чайный клуб',
+        },
+        hero: {
+            tag: 'Дубай, ОАЭ — 2088 Real Estate',
+            name: 'Константин Лютович',
+            roles: [
+                '— Предприниматель',
+                '— Основатель 2088 Real Estate',
+                '— Инвестиционный стратег',
+                '— Медиа-персона',
+            ],
+            description: 'Предприниматель и основатель агентства 2088 Real Estate. Медиа-персона, блогер, рассказывает про инвестиции и недвижимость в Дубае.',
+            quote: '«Я знаю цену ошибкам, потому что платил за них миллионами долларов. Моя задача — чтобы вы не платили за свои».',
+            stat1label: 'Лет опыта',
+            stat2label: 'Стартапов',
+            cta: 'ПОЛУЧИТЬ СТРАТЕГИЮ',
+            whatsapp: '— Написать в WhatsApp',
+            scroll: 'Скролл',
+        },
+        about: {
+            label: 'О КОМПАНИИ',
+            h2: 'Компания, которая живёт по своим ценностям',
+            desc1: '2088 Real Estate — международное агентство недвижимости с главным офисом в Дубае, открывающее доступ к лучшим возможностям на рынках ОАЭ и Ближнего Востока.',
+            desc2: 'Мы сопровождаем клиентов на каждом этапе: от первой консультации до покупки, аренды и реновации любой недвижимости.',
+            license: '🛡 Лицензия ОАЭ — Main Lice. Nr 1528974',
+            cta: 'ПОДРОБНЕЕ О 2088',
+            photoCaption: '2088 Real Estate / Dubai, UAE',
+            values: [
+                { num: '01', title: 'Эксклюзивный опыт', text: 'Работа с VIP-клиентами требует безупречного сервиса. Каждая сделка — индивидуальная стратегия.' },
+                { num: '02', title: 'Прозрачность сделок', text: 'Полная честность на каждом этапе — от первой консультации до передачи ключей.' },
+                { num: '03', title: 'Сбалансированный подход', text: 'Взвешенная аналитика рыночных сегментов. Мы не гонимся за хайпом — мы считаем цифры.' },
+                { num: '04', title: 'Мультиязычная команда', text: 'Топ-специалисты, говорящие на вашем языке. Русский, английский, арабский и другие.' },
+            ],
+        },
+        services: {
+            label: 'НАШ ПОДХОД',
+            h2: 'Мы не продаем квадратные метры. Мы управляем доходностью.',
+            subtitle: 'Рынок Дубая перенасыщен маркетингом. Задача 2088 Real Estate — отделить рекламные обещания от реальной экономики.',
+            cta: 'ПОЛУЧИТЬ ИНВЕСТИЦИОННЫЙ РАЗБОР',
+            order: 'ЗАКАЗАТЬ',
+            items: [
+                {
+                    num: '01', title: 'Маркетинговый аудит', brief: 'Просчитываем ликвидность и сценарии выхода из сделки до её заключения.',
+                    details: ['Анализ рыночной стоимости и ликвидности объекта', 'Прогноз доходности на 3–5–10 лет', 'Сценарии выхода: перепродажа, аренда, рефинансирование', 'Сравнительный анализ с конкурентными объектами'],
+                },
+                {
+                    num: '02', title: 'Управление активами', brief: 'Превращаем недвижимость в пассивный доход — поиск арендаторов, Ejari, контроль чеков.',
+                    details: ['Подбор и проверка арендаторов', 'Регистрация Ejari и управление контрактами', 'Контроль платежей и финансовая отчётность', 'Техническое обслуживание и ремонт'],
+                },
+                {
+                    num: '03', title: 'Консьерж-сервис', brief: 'Полное сопровождение жизни в ОАЭ — от быта до бизнес-задач.',
+                    details: ['Встреча в аэропорту, трансферы, бронирования', 'Поиск школ, медицинских учреждений, персонала', 'Юридическое сопровождение визовых вопросов', 'Персональный ассистент на связи 24/7'],
+                },
+            ],
+        },
+        business: {
+            label: 'БИЗНЕС-КОНСАЛТИНГ',
+            h2: 'Построение бизнеса в юрисдикции ОАЭ',
+            problem: 'Открыть компанию — 15 минут. Открыть работающий банковский счет для граждан стран «высокого риска» — сложнейшая задача. Ошибка в выборе лицензии или юрисдикции (Mainland vs FreeZone) превращает бизнес в «фантом».',
+            solution: 'Мой «Практический гид по бизнесу» и консультации команды 2088 основаны на 15-летней практике. Мы знаем требования банков, нюансы комплаенса и помогаем пройти путь от регистрации до реальных транзакций без потерь.',
+            dirs: [
+                { title: 'Mainland', sub: 'Регистрация' },
+                { title: 'FreeZone', sub: 'Лицензирование' },
+                { title: 'Комплаенс', sub: 'Банковские счета' },
+            ],
+            stat1: 'Лет практики',
+            stat2: 'Открытие счетов',
+            cta: 'СКАЧАТЬ СТРУКТУРУ ЗАПУСКА БИЗНЕСА',
+        },
+        news: {
+            label: 'НОВОСТИ & ВИДЕО',
+            bio: [
+                'Вот уже 15 лет я живу и работаю в самом сердце ОАЭ.',
+                '19 успешных стартапов за плечами. Огромный опыт международного бизнеса.',
+                'Сейчас я являюсь владельцем компании по подбору коммерческой и жилой недвижимости "2088 Real Estate" в Дубае.',
+            ],
+            bioStats: ['15 Лет в ОАЭ', '19 Стартапов', '2088 Real Estate'],
+            ytTitle: 'Видео с канала',
+            ytSubscribe: 'ПОДПИСАТЬСЯ НА КАНАЛ',
+            videos: [
+                { id: 'Rhl5K10mTb4', title: 'Как инвестировать в недвижимость Дубая в 2026' },
+                { id: 'kNyETrsXGJo', title: 'Топ-5 ошибок при покупке off-plan' },
+                { id: 'Tlbx_7stELA', title: 'Как открыть бизнес в ОАЭ: полный гид' },
+                { id: 'DVo0bGmHees', title: 'Palm Jumeirah — стоит ли покупать виллу?' },
+                { id: 't3K06hLJX2o', title: 'Рынок недвижимости Дубая: итоги 2025' },
+                { id: 'T0VGnBaFb8I', title: '19 стартапов за 15 лет: моя история' },
+            ],
+            articles: [
+                { date: '04.02.2026', tag: 'Рынок', title: 'Dubai Land Department: рекордные сделки за январь 2026', text: 'Общий объём сделок в январе превысил 45 млрд AED — абсолютный рекорд для начала года.' },
+                { date: '28.01.2026', tag: 'Аналитика', title: 'Palm Jumeirah: рост стоимости вилл на 18% за год', text: 'Сегмент ультра-люкс продолжает показывать стабильный рост.' },
+                { date: '15.01.2026', tag: 'Инсайд', title: 'Топ-5 ошибок при покупке off-plan в Дубае', text: 'Разбираем самые дорогие ошибки инвесторов и как их избежать.' },
+            ],
+            tgCta: 'ВСЕ НОВОСТИ В TELEGRAM',
+        },
+        club: {
+            label: 'КЛУБ & НЕТВОРКИНГ',
+            h2: 'Культура переговоров и окружение',
+            desc: 'Чай — это не напиток, это ритуал. Мы превращаем деловые встречи в пространство доверия через культуру гунфу-ча.',
+            floatingCaption: 'Chinese tea connecting people',
+            cards: [
+                { num: 'I', title: 'Чайная дипломатия', subtitle: 'Chinese tea connecting people', text: 'Авторские наборы из титана и коллекционный чай как инструмент для глубоких переговоров.' },
+                { num: 'II', title: 'Диалоги о главном', subtitle: 'Интервью с выдающимися современниками', text: 'Беседа с легендой Magnum Photos Георгием Пинхасовым о природе интуиции и мастерства.' },
+                { num: 'III', title: 'Сообщество', subtitle: 'Telegram-канал «Дубайский дневник»', text: 'Пространство для тех, кто ищет не просто новости, а смыслы и инсайды рынка.' },
+            ],
+            cta: 'ПЕРЕЙТИ В «ДУБАЙСКИЙ ДНЕВНИК»',
+        },
+        contacts: {
+            label: 'КОНТАКТЫ',
+            h2: 'Начните диалог',
+            desc: 'Каждая консультация начинается с понимания ваших целей. Не продажа — а стратегия.',
+            office: 'Офис',
+            phone: 'Телефон',
+            telegram: 'Telegram',
+            media: 'Медиа',
+            tabs: {
+                zoom: { title: 'Zoom-встреча', text: 'Стратегическая сессия по Zoom: анализ целей, бюджета и горизонтов. Вместо просмотра сотен объявлений — персональная стратегия.' },
+                visit: { title: 'Визит в офис', text: 'Личная встреча в офисе The Opus by Omniyat. Глубокий разбор задач с возможностью осмотра объектов в тот же день.' },
+            },
+            steps: [
+                'Первичный созвон и проверка KYC',
+                'Стратегический анализ целей',
+                'Персональная инвестиционная стратегия',
+                'Открытие эскроу-счетов и передача ключей',
+            ],
+            ctaZoom: 'ЗАПИСАТЬСЯ НА ZOOM',
+            ctaVisit: 'ЗАПИСАТЬСЯ НА ВИЗИТ',
+            ctaCall: '— Позвонить',
+        },
+        footer: {
+            tagline: 'Стратегический партнёр для инвесторов в недвижимость Дубая. Не продажа — а стратегия.',
+            company: '2088 Real Estate — агентство полного цикла в Дубае',
+            seo: 'Сопровождение сделок с недвижимостью в ОАЭ / Профессиональное управление недвижимостью в ОАЭ / Анализ инвестиционного рынка недвижимости ОАЭ / Консьерж-сервис в ОАЭ / Вилла на продажу на Palm Jumeirah',
+            copy: '© 2026 Konstantin Lyutovich. Все права защищены.',
+        },
+    },
+    en: {
+        nav: {
+            services: 'Services',
+            about: 'About',
+            news: 'News',
+            contacts: 'Contacts',
+            tea: 'Tea Club',
+        },
+        hero: {
+            tag: 'Dubai, UAE — 2088 Real Estate',
+            name: 'Konstantin Lyutovich',
+            roles: [
+                '— Entrepreneur',
+                '— Founder of 2088 Real Estate',
+                '— Investment Strategist',
+                '— Media Personality',
+            ],
+            description: 'Entrepreneur and founder of 2088 Real Estate. Media personality and blogger covering investments and real estate in Dubai.',
+            quote: '"I know the price of mistakes because I\'ve paid millions of dollars for them. My mission is to ensure you don\'t pay for yours."',
+            stat1label: 'Years of experience',
+            stat2label: 'Startups',
+            cta: 'GET YOUR STRATEGY',
+            whatsapp: '— Message on WhatsApp',
+            scroll: 'Scroll',
+        },
+        about: {
+            label: 'ABOUT THE COMPANY',
+            h2: 'A company that has its own values',
+            desc1: '2088 Real Estate is an international real estate agency headquartered in Dubai, providing access to the best opportunities in the UAE and Middle East markets.',
+            desc2: 'We accompany clients at every stage: from the first consultation to the purchase, rental, and renovation of any property.',
+            license: '🛡 UAE Licensed Agency — Main Lice. Nr 1528974',
+            cta: 'MORE ABOUT 2088',
+            photoCaption: '2088 Real Estate / Dubai, UAE',
+            values: [
+                { num: '01', title: 'Exclusive Experience', text: 'Working with VIP clients demands impeccable service. Every deal is an individual strategy.' },
+                { num: '02', title: 'Translucency in Transactions', text: 'Complete honesty at every stage — from the first consultation to key handover.' },
+                { num: '03', title: 'Balanced Approach', text: 'Balanced analytics of market segments. We don\'t chase hype — we crunch numbers.' },
+                { num: '04', title: 'Multilingual Team', text: 'Top-level professionals who speak your language. Russian, English, Arabic and more.' },
+            ],
+        },
+        services: {
+            label: 'OUR APPROACH',
+            h2: 'We don\'t sell square meters. We manage profitability.',
+            subtitle: 'Dubai\'s market is oversaturated with marketing. The mission of 2088 Real Estate is to separate advertising promises from real economics.',
+            cta: 'GET INVESTMENT ANALYSIS',
+            order: 'ORDER',
+            items: [
+                {
+                    num: '01', title: 'Marketing Audit', brief: 'We calculate liquidity and exit scenarios before a deal is even signed.',
+                    details: ['Analysis of market value and asset liquidity', 'Profitability forecast for 3–5–10 years', 'Exit scenarios: resale, rental, refinancing', 'Comparative analysis with competing properties'],
+                },
+                {
+                    num: '02', title: 'Asset Management', brief: 'We turn real estate into passive income — tenant search, Ejari, payment control.',
+                    details: ['Tenant selection and screening', 'Ejari registration and contract management', 'Payment control and financial reporting', 'Technical maintenance and repairs'],
+                },
+                {
+                    num: '03', title: 'Concierge Service', brief: 'Full life support in the UAE — from daily needs to business tasks.',
+                    details: ['Airport meet & greet, transfers, bookings', 'School, medical, and staff search', 'Legal support for visa matters', 'Personal assistant available 24/7'],
+                },
+            ],
+        },
+        business: {
+            label: 'BUSINESS CONSULTING',
+            h2: 'Building a business in the UAE jurisdiction',
+            problem: 'Opening a company takes 15 minutes. Opening a working bank account for citizens of "high-risk" countries is an extremely difficult task. A mistake in choosing a license or jurisdiction (Mainland vs FreeZone) turns a business into a "phantom."',
+            solution: 'My "Practical Business Guide" and 2088 team consultations are based on 15 years of practice. We know bank requirements, compliance nuances, and help navigate from registration to real transactions without losses.',
+            dirs: [
+                { title: 'Mainland', sub: 'Registration' },
+                { title: 'FreeZone', sub: 'Licensing' },
+                { title: 'Compliance', sub: 'Bank Accounts' },
+            ],
+            stat1: 'Years of practice',
+            stat2: 'Account openings',
+            cta: 'DOWNLOAD BUSINESS LAUNCH STRUCTURE',
+        },
+        news: {
+            label: 'NEWS & VIDEO',
+            bio: [
+                'For 15 years now, I have been living and working in the heart of the UAE.',
+                '19 successful startups under my belt. Vast international business experience.',
+                'Currently, I am the owner of the commercial and residential real estate agency "2088 Real Estate" in Dubai.',
+            ],
+            bioStats: ['15 Years in UAE', '19 Startups', '2088 Real Estate'],
+            ytTitle: 'Videos from channel',
+            ytSubscribe: 'SUBSCRIBE TO CHANNEL',
+            videos: [
+                { id: 'Rhl5K10mTb4', title: 'How to Invest in Dubai Real Estate in 2026' },
+                { id: 'kNyETrsXGJo', title: 'Top 5 Mistakes When Buying Off-Plan' },
+                { id: 'Tlbx_7stELA', title: 'How to Start a Business in UAE: Complete Guide' },
+                { id: 'DVo0bGmHees', title: 'Palm Jumeirah — Is It Worth Buying a Villa?' },
+                { id: 't3K06hLJX2o', title: 'Dubai Real Estate Market: 2025 Results' },
+                { id: 'T0VGnBaFb8I', title: '19 Startups in 15 Years: My Story' },
+            ],
+            articles: [
+                { date: '04.02.2026', tag: 'Market', title: 'Dubai Land Department: Record deals in January 2026', text: 'Total transaction volume in January exceeded 45 billion AED — an absolute record for the start of the year.' },
+                { date: '28.01.2026', tag: 'Analytics', title: 'Palm Jumeirah: Villa prices up 18% year-over-year', text: 'The ultra-luxury segment continues to show stable growth.' },
+                { date: '15.01.2026', tag: 'Insight', title: 'Top 5 Mistakes When Buying Off-Plan in Dubai', text: 'We analyze the most expensive investor mistakes and how to avoid them.' },
+            ],
+            tgCta: 'ALL NEWS ON TELEGRAM',
+        },
+        club: {
+            label: 'CLUB & NETWORKING',
+            h2: 'The Culture of Negotiation and Environment',
+            desc: 'Tea is not a drink, it\'s a ritual. We transform business meetings into a space of trust through the culture of gongfu cha.',
+            floatingCaption: 'Chinese tea connecting people',
+            cards: [
+                { num: 'I', title: 'Tea Diplomacy', subtitle: 'Chinese tea connecting people', text: 'Custom titanium sets and collectible teas as tools for deep negotiations.' },
+                { num: 'II', title: 'Dialogues on What Matters', subtitle: 'Interviews with outstanding contemporaries', text: 'A conversation with Magnum Photos legend Georgy Pinkhassov about intuition and mastery.' },
+                { num: 'III', title: 'Community', subtitle: 'Telegram channel "Dubai Diary"', text: 'A space for those seeking not just news, but insights and market intelligence.' },
+            ],
+            cta: 'GO TO "DUBAI DIARY"',
+        },
+        contacts: {
+            label: 'CONTACTS',
+            h2: 'Start a dialogue',
+            desc: 'Every consultation starts with understanding your goals. Not a sale — a strategy.',
+            office: 'Office',
+            phone: 'Phone',
+            telegram: 'Telegram',
+            media: 'Media',
+            tabs: {
+                zoom: { title: 'Zoom meeting', text: 'Strategic Zoom session: analysis of goals, budget, and horizons. Instead of browsing hundreds of listings — a personal strategy.' },
+                visit: { title: 'Office visit', text: 'Personal meeting at The Opus by Omniyat office. Deep task analysis with the possibility of property viewing the same day.' },
+            },
+            steps: [
+                'Initial call and KYC check',
+                'Strategic goal analysis',
+                'Personal investment strategy',
+                'Escrow account opening and key handover',
+            ],
+            ctaZoom: 'BOOK A ZOOM CALL',
+            ctaVisit: 'BOOK AN OFFICE VISIT',
+            ctaCall: '— Call',
+        },
+        footer: {
+            tagline: 'Strategic partner for Dubai real estate investors. Not a sale — a strategy.',
+            company: '2088 Real Estate — full-cycle agency in Dubai',
+            seo: 'Real estate transaction support in UAE / Professional property management in UAE / UAE real estate investment market analysis / Concierge service in UAE / Villa for sale on Palm Jumeirah',
+            copy: '© 2026 Konstantin Lyutovich. All rights reserved.',
+        },
+    },
+} as const;
+
+export type Translations = typeof translations['ru'];
+export type Locale = 'ru' | 'en';
+
+export function t(locale: Locale): Translations {
+    return translations[locale];
+}
+
+export default translations;

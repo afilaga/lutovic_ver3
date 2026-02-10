@@ -17,15 +17,15 @@ export default function GlassCard({
 }: GlassCardProps) {
 
     const intensityMap = {
-        low: "bg-brand-charcoal/30 backdrop-blur-md border-white/5",
-        medium: "bg-brand-charcoal/50 backdrop-blur-lg border-white/10 shadow-xl",
-        high: "bg-brand-charcoal/70 backdrop-blur-2xl border-white/20 shadow-2xl",
+        low: "bg-white/8 backdrop-blur-xl shadow-lg",
+        medium: "bg-white/12 backdrop-blur-2xl shadow-xl",
+        high: "bg-white/15 backdrop-blur-3xl shadow-2xl",
     };
 
     return (
         <motion.div
             className={cn(
-                "rounded-2xl border transition-all duration-500",
+                "rounded-2xl transition-all duration-500",
                 intensityMap[intensity],
                 className
             )}

@@ -1,41 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-dark: #0F0F0F;
+  --color-brand-dark: #0A0A0A;
   --color-brand-charcoal: #1A1A1A;
   --color-brand-gold: #C6A87C;
+  --color-brand-graphite: #3A3A3A;
   --color-brand-white: #F5F5F5;
   --color-brand-gray: #888888;
+  --color-brand-light: #FAFAFA;
+  --color-brand-black: #0A0A0A;
 
   --font-sans: var(--font-inter), sans-serif;
-  --font-serif: var(--font-playfair), serif;
+  --font-serif: var(--font-outfit), sans-serif;
 }
 
-/* Custom Utilities / Resets */
 :root {
   --foreground-rgb: 245, 245, 245;
-  /* #F5F5F5 */
-  --background-start-rgb: 15, 15, 15;
-  /* #0F0F0F */
-  --background-end-rgb: 26, 26, 26;
-  /* #1A1A1A */
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 245, 245, 245;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+  --background-rgb: 10, 10, 10;
 }
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: linear-gradient(to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))) rgb(var(--background-start-rgb));
-  overflow: hidden;
-  /* Prevent default scroll, handle via Lenis */
+  background: rgb(var(--background-rgb));
+  overflow-x: hidden;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
 }
 
 @layer utilities {
@@ -44,24 +36,60 @@ body {
   }
 }
 
-canvas {
-  touch-action: none;
-}
-
-/* Custom Scrollbar for non-touch devices */
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0F0F0F;
+  background: #0A0A0A;
 }
 
 ::-webkit-scrollbar-thumb {
   background: #333;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: #555;
+}
+
+/* Grid background pattern for Hero */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Glass morphism header */
+.glass-header {
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  background: rgba(10, 10, 10, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Magnetic button hover */
+.magnetic-btn {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.magnetic-btn:hover {
+  transform: scale(1.03);
+}
+
+/* Accordion transition */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+
+.accordion-content.open {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
 }

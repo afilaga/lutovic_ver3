@@ -1,37 +1,65 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useScroll, useTransform, useMotionValueEvent } from "framer-motion";
+import { useEffect, useRef, useState, useCallback } from "react";
+import { useScroll, useMotionValueEvent } from "framer-motion";
 
 interface SequenceScrollProps {
-    heroSequencePath: string;
-    heroFrameCount: number;
-    secondSequencePath: string;
-    secondFrameCount: number;
+    heroPath: string;
+    heroFrames: number;
+    scrollPath: string;
+    scrollFrames: number;
     className?: string;
 }
 
+/**
+ * Full-site scrollytelling background:
+ * 
+ * HERO (top of page, no scroll):
+ *   sequence1 plays ping-pong at 24fps (0→191→0→191→...)
+ * 
+ * SCROLL starts:
+ *   sequence1 plays scroll-driven through Hero + About blocks (first ~2 viewports)
+ *   Last frame of sequence1 = switchPoint
+ *   Then sequence2 takes over for the rest of the page
+ */
 export default function SequenceScroll({
-    heroSequencePath,
-    heroFrameCount,
-    secondSequencePath,
-    secondFrameCount,
+    heroPath,
+    heroFrames,
+    scrollPath,
+    scrollFrames,
     className = "",
 }: SequenceScrollProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    const [imagesHero, setImagesHero] = useState<HTMLImageElement[]>([]);
-    const [imagesSecond, setImagesSecond] = useState<HTMLImageElement[]>([]);
-    const [loaded, setLoaded] = useState(false);
+    const [heroImages, setHeroImages] = useState<HTMLImageElement[]>([]);
+    const [scrollImages, setScrollImages] = useState<HTMLImageElement[]>([]);
+    const [heroLoaded, setHeroLoaded] = useState(false);
+    const [scrollLoaded, setScrollLoaded] = useState(false);
 
-    // Scroll progress for the entire page
+    const loopFrameRef = useRef(0);
+    const loopDirRef = useRef(1); // 1 = forward, -1 = backward (ping-pong)
+    const loopRafRef = useRef<number>(0);
+    const isLoopingRef = useRef(true);
+    const lastDrawnRef = useRef<string>("");
+
     const { scrollY } = useScroll();
     const [windowHeight, setWindowHeight] = useState(0);
     const [documentHeight, setDocumentHeight] = useState(0);
 
+    // switchPoint: sequence1 ends after ~2 viewports of scroll
+    const switchFraction = useRef(0);
+
+    // Resize handler
     useEffect(() => {
         const handleResize = () => {
             setWindowHeight(window.innerHeight);
-            setDocumentHeight(document.body.scrollHeight - window.innerHeight);
+            const totalScroll = document.body.scrollHeight - window.innerHeight;
+            setDocumentHeight(totalScroll);
+
+            // sequence1 covers first 2 viewports worth of scroll
+            // (Hero height + About height ≈ 2vh)
+            if (totalScroll > 0) {
+                switchFraction.current = Math.min(0.25, (window.innerHeight * 2) / totalScroll);
+            }
 
             if (canvasRef.current) {
                 canvasRef.current.width = window.innerWidth;
@@ -39,127 +67,188 @@ export default function SequenceScroll({
             }
         };
 
-        // Initial measure
         handleResize();
-
-        // Update on resize and also periodically or on scroll to catch dynamic content height changes?
-        // Resize observer on body would be better but let's stick to simple first.
+        const timer = setTimeout(handleResize, 2000);
         window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
+        return () => {
+            window.removeEventListener("resize", handleResize);
+            clearTimeout(timer);
+        };
     }, []);
 
-    // Preload Images
+    // Preload sequence1 (hero)
     useEffect(() => {
-        const loadImages = async () => {
-            const promisesHero = [];
-            const promisesSecond = [];
-
-            for (let i = 0; i < heroFrameCount; i++) {
+        const load = async () => {
+            const promises: Promise<HTMLImageElement>[] = [];
+            for (let i = 0; i < heroFrames; i++) {
                 const img = new Image();
-                const paddedIndex = i.toString().padStart(3, "0");
-                img.src = `${heroSequencePath}/${paddedIndex}.jpg`;
-                promisesHero.push(
-                    new Promise<HTMLImageElement>((resolve) => {
-                        img.onload = () => resolve(img);
-                        // Handle error minimally to avoid crash
-                        img.onerror = () => resolve(img);
-                    })
-                );
-            }
-
-            for (let i = 0; i < secondFrameCount; i++) {
-                const img = new Image();
-                const paddedIndex = i.toString().padStart(3, "0");
-                img.src = `${secondSequencePath}/${paddedIndex}.jpg`;
-                promisesSecond.push(
+                img.src = `${heroPath}/${i.toString().padStart(3, "0")}.jpg`;
+                promises.push(
                     new Promise<HTMLImageElement>((resolve) => {
                         img.onload = () => resolve(img);
                         img.onerror = () => resolve(img);
                     })
                 );
             }
-
-            const loadedHero = await Promise.all(promisesHero);
-            const loadedSecond = await Promise.all(promisesSecond);
-
-            setImagesHero(loadedHero);
-            setImagesSecond(loadedSecond);
-            setLoaded(true);
+            const imgs = await Promise.all(promises);
+            setHeroImages(imgs);
+            setHeroLoaded(true);
         };
+        load();
+    }, [heroPath, heroFrames]);
 
-        loadImages();
-    }, [heroSequencePath, heroFrameCount, secondSequencePath, secondFrameCount]);
+    // Preload sequence2 (scroll)
+    useEffect(() => {
+        const load = async () => {
+            const promises: Promise<HTMLImageElement>[] = [];
+            for (let i = 0; i < scrollFrames; i++) {
+                const img = new Image();
+                img.src = `${scrollPath}/${i.toString().padStart(3, "0")}.jpg`;
+                promises.push(
+                    new Promise<HTMLImageElement>((resolve) => {
+                        img.onload = () => resolve(img);
+                        img.onerror = () => resolve(img);
+                    })
+                );
+            }
+            const imgs = await Promise.all(promises);
+            setScrollImages(imgs);
+            setScrollLoaded(true);
+        };
+        load();
+    }, [scrollPath, scrollFrames]);
 
-    // Render Loop
-    useMotionValueEvent(scrollY, "change", (latest) => {
-        if (!loaded || !canvasRef.current || windowHeight === 0) return;
-
-        const ctx = canvasRef.current.getContext("2d");
+    // Draw frame (cover fit)
+    const drawFrame = useCallback((img: HTMLImageElement) => {
+        const canvas = canvasRef.current;
+        if (!canvas || !img || !img.naturalWidth) return;
+        const ctx = canvas.getContext("2d");
         if (!ctx) return;
 
-        // Logic:
-        // 0px to windowHeight * 1.2 (approx): Sequence 1
-        // windowHeight * 1.2 to End: Sequence 2
+        const key = img.src;
+        if (key === lastDrawnRef.current) return;
+        lastDrawnRef.current = key;
 
-        // Let's define the "Switch Point"
-        // To make sure Sequence 1 finishes exactly when we want, let's say at 120vh.
-        const switchPoint = windowHeight * 1.2;
+        const w = canvas.width;
+        const h = canvas.height;
+        const iw = img.naturalWidth;
+        const ih = img.naturalHeight;
+        const scale = Math.max(w / iw, h / ih);
+        const x = (w - iw * scale) / 2;
+        const y = (h - ih * scale) / 2;
 
-        let img: HTMLImageElement | undefined;
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(img, x, y, iw * scale, ih * scale);
+    }, []);
 
-        if (latest < switchPoint) {
-            // Sequence 1
-            const progress = latest / switchPoint; // 0 to 1
-            const idx = Math.min(
-                heroFrameCount - 1,
-                Math.floor(progress * (heroFrameCount - 1))
-            );
-            img = imagesHero[idx];
-        } else {
-            // Sequence 2
-            // Map from switchPoint to documentHeight
-            const remainingScroll = documentHeight - switchPoint;
-            // Avoid division by zero
-            const progress = remainingScroll > 0 ? (latest - switchPoint) / remainingScroll : 0;
+    // Ping-pong loop for Hero (when at top)
+    useEffect(() => {
+        if (!heroLoaded || heroImages.length === 0) return;
 
-            // Clamp progress 0 to 1
-            const clampedProgress = Math.max(0, Math.min(1, progress));
+        const FPS = 24;
+        const interval = 1000 / FPS;
+        let lastTime = 0;
 
-            const idx = Math.min(
-                secondFrameCount - 1,
-                Math.floor(clampedProgress * (secondFrameCount - 1))
-            );
-            img = imagesSecond[idx];
+        const animate = (time: number) => {
+            if (!isLoopingRef.current) return;
+
+            if (time - lastTime >= interval) {
+                lastTime = time;
+
+                // Ping-pong
+                const f = loopFrameRef.current + loopDirRef.current;
+                if (f >= heroFrames - 1) {
+                    loopDirRef.current = -1;
+                    loopFrameRef.current = heroFrames - 1;
+                } else if (f <= 0) {
+                    loopDirRef.current = 1;
+                    loopFrameRef.current = 0;
+                } else {
+                    loopFrameRef.current = f;
+                }
+
+                const img = heroImages[loopFrameRef.current];
+                if (img) {
+                    lastDrawnRef.current = "";
+                    drawFrame(img);
+                }
+            }
+
+            loopRafRef.current = requestAnimationFrame(animate);
+        };
+
+        isLoopingRef.current = true;
+        loopRafRef.current = requestAnimationFrame(animate);
+
+        return () => cancelAnimationFrame(loopRafRef.current);
+    }, [heroLoaded, heroImages, heroFrames, drawFrame]);
+
+    // Scroll-driven rendering
+    useMotionValueEvent(scrollY, "change", (latest) => {
+        if (!heroLoaded || !canvasRef.current || documentHeight === 0) return;
+
+        // At very top — let the loop run
+        if (latest <= 10) {
+            if (!isLoopingRef.current) {
+                isLoopingRef.current = true;
+                loopDirRef.current = 1;
+                const FPS = 24;
+                const interval = 1000 / FPS;
+                let lastTime = 0;
+                const animate = (time: number) => {
+                    if (!isLoopingRef.current) return;
+                    if (time - lastTime >= interval) {
+                        lastTime = time;
+                        const f = loopFrameRef.current + loopDirRef.current;
+                        if (f >= heroFrames - 1) { loopDirRef.current = -1; loopFrameRef.current = heroFrames - 1; }
+                        else if (f <= 0) { loopDirRef.current = 1; loopFrameRef.current = 0; }
+                        else { loopFrameRef.current = f; }
+                        const img = heroImages[loopFrameRef.current];
+                        if (img) { lastDrawnRef.current = ""; drawFrame(img); }
+                    }
+                    loopRafRef.current = requestAnimationFrame(animate);
+                };
+                loopRafRef.current = requestAnimationFrame(animate);
+            }
+            return;
         }
 
-        if (img) {
-            const canvas = canvasRef.current;
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        // Stop loop
+        if (isLoopingRef.current) {
+            isLoopingRef.current = false;
+            cancelAnimationFrame(loopRafRef.current);
+        }
 
-            // "Cover" algorithm
-            const w = canvas.width;
-            const h = canvas.height;
-            const imgW = img.width;
-            const imgH = img.height;
+        const progress = latest / documentHeight; // 0 → 1
+        const sp = switchFraction.current;
 
-            const scale = Math.max(w / imgW, h / imgH);
-            const x = (w / 2) - (imgW / 2) * scale;
-            const y = (h / 2) - (imgH / 2) * scale;
-
-            ctx.drawImage(img, x, y, imgW * scale, imgH * scale);
+        if (progress <= sp) {
+            // Phase 1: sequence1 scroll-driven (0 → last frame)
+            const t = progress / sp; // 0 → 1 within phase 1
+            const idx = Math.min(heroFrames - 1, Math.floor(t * (heroFrames - 1)));
+            const img = heroImages[idx];
+            if (img) { lastDrawnRef.current = ""; drawFrame(img); }
+        } else {
+            // Phase 2: sequence2 scroll-driven (0 → last frame)
+            if (!scrollLoaded || scrollImages.length === 0) return;
+            const t = (progress - sp) / (1 - sp); // 0 → 1 within phase 2
+            const idx = Math.min(scrollFrames - 1, Math.floor(t * (scrollFrames - 1)));
+            const img = scrollImages[idx];
+            if (img) { lastDrawnRef.current = ""; drawFrame(img); }
         }
     });
 
+    const allLoaded = heroLoaded && scrollLoaded;
+
     return (
         <div className={`fixed top-0 left-0 w-full h-full z-0 ${className}`}>
-            <canvas
-                ref={canvasRef}
-                className="w-full h-full object-cover"
-            />
-            {/* Loading Indicator */}
-            {!loaded && (
-                <div className="absolute inset-0 flex items-center justify-center bg-black text-white z-50">
-                    Loading Experience...
+            <canvas ref={canvasRef} className="w-full h-full object-cover" />
+            {!allLoaded && (
+                <div className="absolute inset-0 flex items-center justify-center bg-black text-white/50 z-50">
+                    <div className="flex flex-col items-center gap-4">
+                        <div className="w-8 h-8 border-2 border-white/20 border-t-white/80 rounded-full animate-spin" />
+                        <span className="text-sm tracking-widest uppercase">Loading</span>
+                    </div>
                 </div>
             )}
         </div>

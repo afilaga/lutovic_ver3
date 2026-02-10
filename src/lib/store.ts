@@ -1,13 +1,13 @@
 import { create } from 'zustand'
 
-type Pillar = 'real-estate' | 'business' | 'club' | null
+type Locale = 'ru' | 'en'
 
 interface State {
-    activePillar: Pillar
-    setActivePillar: (pillar: Pillar) => void
+    locale: Locale
+    toggleLocale: () => void
 }
 
 export const useStore = create<State>((set) => ({
-    activePillar: null,
-    setActivePillar: (pillar) => set({ activePillar: pillar }),
+    locale: 'ru',
+    toggleLocale: () => set((s) => ({ locale: s.locale === 'ru' ? 'en' : 'ru' })),
 }))

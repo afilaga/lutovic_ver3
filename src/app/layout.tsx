@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const playfair = Playfair_Display({
+const inter = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-inter" });
+const outfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-outfit",
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Konstantin Lyutovich | Entrepreneur & Investor",
+  title: "Konstantin Lyutovich | Entrepreneur & Investor | Dubai",
   description:
-    "Entrepreneur, investor, and founder. 15 years of experience in UAE.",
+    "Entrepreneur, investor, and founder of 2088 Real Estate. 15 years of experience in UAE. Investment strategy, real estate, business consulting.",
   icons: {
     icon: "/favicon.ico",
   },
@@ -24,10 +25,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
-      <body className="antialiased bg-brand-dark text-brand-white">
+    <html lang="ru" className={`${inter.variable} ${outfit.variable}`}>
+      <body className="antialiased bg-brand-dark text-brand-white font-sans">
         <SmoothScroll>
-          <div className="relative z-10">{children}</div>
+          {children}
         </SmoothScroll>
       </body>
     </html>
