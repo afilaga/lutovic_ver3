@@ -281,7 +281,7 @@ const translations = {
             copy: '© 2026 Konstantin Lyutovich. All rights reserved.',
         },
     },
-} as const;
+};
 
 export type Translations = typeof translations['ru'];
 export type Locale = 'ru' | 'en';
